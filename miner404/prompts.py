@@ -58,6 +58,9 @@ _GUIDANCE_CHAIN = """## How to build it
   foot caps, zippers, mesh and weave, and the colors of parts seen through windows.
 - Match colors from the image as hex values, keeping their hue and saturation; do not wash them out. Between two
   shades, take the deeper one in the bright light, but avoid near-black: use at least about #2a2a2a for black parts.
+- Printed, painted or quilted patterns the photo shows: keep their scale (count the repeats across each face), their
+  contrast and their saturation; a finer or paler pattern reads as wrong colors in the judge's grid. Add no pattern
+  the photo does not show.
 - Metals: metalness about 0.5-0.6, low roughness and a light base color (silver around #c0c0c0, gold around #d4a64a).
   Silver at metalness 1.0 is about a tenth darker than at 0.6.
 - Glass and clear plastic: transparent: true with opacity 0.35-0.6, a visible tint and visible rims, so the object
