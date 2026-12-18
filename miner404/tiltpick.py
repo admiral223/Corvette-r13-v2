@@ -199,8 +199,9 @@ def add_mid_tilt(source: str | None, image: bytes, render_grid, passthrough: tup
             line = (f"  else if (__low.y >= 0.5 * Math.max(__low.x, __low.z) && __low.y < {MP_TOP} * Math.max(__low.x, __low.z) && Math.min(__low.x, __low.z) >= 0.25 * Math.max(__low.x, __low.z)) "
                     f"root.rotation.x = {mild} * Math.PI / 180;\n")
             return source[:m.end()] + line + source[m.end():]
-        line = (f"  else if (__low.y >= 0.5 * Math.max(__low.x, __low.z) && __low.y < 0.55 * Math.max(__low.x, __low.z)) root.rotation.x = 30 * Math.PI / 180;\n"
-                f"  else if (__low.y >= 0.55 * Math.max(__low.x, __low.z) && __low.y < 0.63 * Math.max(__low.x, __low.z)) root.rotation.x = {angle} * Math.PI / 180;\n")
+        # a long thin object (narrow side under a quarter of the long side) stays level, as in the low-object line
+        line = (f"  else if (__low.y >= 0.5 * Math.max(__low.x, __low.z) && __low.y < 0.55 * Math.max(__low.x, __low.z) && Math.min(__low.x, __low.z) >= 0.25 * Math.max(__low.x, __low.z)) root.rotation.x = 30 * Math.PI / 180;\n"
+                f"  else if (__low.y >= 0.55 * Math.max(__low.x, __low.z) && __low.y < 0.63 * Math.max(__low.x, __low.z) && Math.min(__low.x, __low.z) >= 0.25 * Math.max(__low.x, __low.z)) root.rotation.x = {angle} * Math.PI / 180;\n")
         return source[:m.end()] + line + source[m.end():]
     except passthrough:
         raise
