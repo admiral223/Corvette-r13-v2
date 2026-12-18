@@ -62,9 +62,13 @@ _GUIDANCE_CHAIN = """## How to build it
   Silver at metalness 1.0 is about a tenth darker than at 0.6.
 - Glass and clear plastic: transparent: true with opacity 0.35-0.6, a visible tint and visible rims, so the object
   stays visible on a white background.
-- Use smooth, well-tessellated forms for organic shapes (LatheGeometry profiles, scaled spheres, CapsuleGeometry,
+- Use smooth, well-tessellated forms for smooth organic shapes (LatheGeometry profiles, scaled spheres, CapsuleGeometry,
   TubeGeometry along CatmullRomCurve3, ExtrudeGeometry with bevels) and crisp primitives for hard surfaces. Lathe and
   Shape points are THREE.Vector2; tube paths use THREE.Vector3.
+- Keep the photo's style. A low-poly or faceted model is built from a few large flat facets: low segment counts, and
+  flatShading = true on its materials. A cartoon, toy or figurine model keeps its simple shapes, its exaggerated proportions
+  (large head, eyes or hands) and clean, saturated colors, with no added grain or noise. A realistic model keeps its real
+  surfaces.
 - Openings (cups, bowls, pots, tubes) need real wall thickness: a lathe profile that walks up the outside, across the
   rim and back down the inside, or Shape holes for extrusions. A dark patch is not a hole.
 - Thin parts (wires, rods, frames, straps) need a visible thickness of at least about 1% of the object's size.
@@ -379,7 +383,8 @@ DRAFT_REVIEW_USER = ("TARGET is the reference image. The CANDIDATE has FRONT VIE
                      "strengths, and up to 6 weaknesses with the most important first, in this order of importance: a main "
                      "part of the target that is missing, or a wrong count of repeated parts; a shape left simple where the "
                      "target shows detail, and small visible details that are missing (buttons, ports, windows, handles, "
-                     "trims, text); a wrong overall silhouette, or a part with the wrong shape, curvature or thickness; an "
+                     "trims, text); a wrong overall silhouette, or a part with the wrong shape, curvature or thickness; a wrong style "
+                     "(realistic against cartoon, toy or low-poly, smooth against faceted, or wrong proportions); an "
                      "opening, hollow or content that is missing or closed, and glass that is not transparent; a wrong "
                      "finish (metal, gloss). Be concrete: name the part and what to change. Leave out lighting, shading, small "
                      "differences of color tone, and differences that come only from the photo being taken from higher "
@@ -486,7 +491,7 @@ and build with it, so your code goes into the object's parts, proportions and de
 THREE code wherever a part needs a shape the library does not give. Every call is deterministic. Sizes are in your own
 units; positions are [x, y, z] arrays; colors are hex numbers.
 
-Materials and surfaces (judges see fine surface detail: give every visible material its real surface):
+Materials and surfaces (judges see fine surface detail: give every visible material the surface the photo shows):
 - `F.mat(color, {kind, color2, rough, metal, bump, repeat, scale, seed, contrast, clearcoat, sheen, opacity, side, emissive, map})`
   -> cached MeshStandard/Physical material. `kind` adds a procedural color texture plus a matching bump map:
   plain noise wood fabric knit leather brushed plastic rubber stone concrete paper ceramic stripes checker grid dots
