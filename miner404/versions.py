@@ -89,3 +89,19 @@ ACTIVE_PLAN = _replace(ACTIVE_PLAN, steps=tuple(_VPS))
 
 # dr: one review of the chosen draft's renders before round 1; its weaknesses, most important first, go to round 1's rewrite
 ACTIVE_PLAN = _replace(ACTIVE_PLAN, draft_review=True)
+
+# round 1: build the underside that the view from slightly below shows; round 2: colour maps for patterned surfaces and
+# metalness and roughness taken from the photo
+_H026 = (" Give every material that shows a surface pattern, print, grain, weave or label in the photo a colour map that"
+         " reproduces it: a small DataTexture drawn in code on the right face, with UVs on that geometry. Keep a flat color"
+         " only where the photo shows a plain surface.")
+_H027 = (" Set each material's metalness and roughness from the photo: keep metal where a part looks metallic and gloss where"
+         " it shines, and make a part matte only where the photo shows a matte surface.")
+_H036 = (" The judge also looks at the object straight on from slightly below, so build the underside as the photo implies:"
+         " feet, rims, bases and closed bottoms with real thickness, never left open or missing.")
+_ST = list(ACTIVE_PLAN.steps)
+assert _ST[1].focus and _ST[1].focus[0] == 'materials' and _ST[1].nudge == '', _ST[1]
+_ST[1] = _replace(_ST[1], nudge=_H026 + _H027)
+assert _ST[0].focus == ('shapekc',) and not _ST[0].patch and _ST[0].nudge == '', _ST[0]
+_ST[0] = _replace(_ST[0], nudge=_H036)
+ACTIVE_PLAN = _replace(ACTIVE_PLAN, steps=tuple(_ST))
