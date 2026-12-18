@@ -1122,7 +1122,11 @@ class Pipeline:
                 continue
             gaps.append(one - two if parent_first else two - one)
             notes.append((f"from {angle}", parent_first, str(answer.get("issues", ""))))
-        kept = bool(gaps) and sum(gaps) / len(gaps) >= -JUDGE_DRAW
+        # a round past the plan (budget-only tail) is kept only when it is judged no worse, with no view worse by over 0.5
+        extra_round = index >= len(self.plan.steps)
+        kept = bool(gaps) and sum(gaps) / len(gaps) >= (0.0 if extra_round else -JUDGE_DRAW)
+        if extra_round and len(gaps) >= 2 and min(gaps) < -0.5:
+            kept = False
         self.gate_notes = gate_notes(notes, kept)
         return kept
 
