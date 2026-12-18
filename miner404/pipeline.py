@@ -583,6 +583,13 @@ class PatientRenderer:
         except RenderRejected as rejection:
             if len(options.thetas) < 2 or "RENDER_TIMEOUT:" not in rejection.detail_json:
                 raise
+        image = self._tiles(source, options)
+        # every view rendered: the grid's give-up is refunded, so only a render that delivers nothing counts toward
+        # RRA_GIVE_UPS (a broken renderer still fails the views and raises after the 4th)
+        self.give_ups = max(0, self.give_ups - 1)
+        return image
+
+    def _tiles(self, source: str, options: RenderOptions) -> bytes:
         # A heavy module can miss the deadline of a multi-view preview and still render each view in time: the same views,
         # one request each (a single view that also misses its deadline is the rejection), laid out as the renderer does.
         tiles = [self._patient(source, replace(options, thetas=(theta,), phis=(phi,)))
