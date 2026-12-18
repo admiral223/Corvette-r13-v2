@@ -1903,7 +1903,10 @@ class Pipeline:
                 if step.fallback and not (self.fits(call, tuple(held), asks) and self.fits_hard(call, tuple(full))):
                     call = self.rewrite_call(request_id, *step.fallback, parent, focus, extra, step.patch)
                 if LOW_BUDGET:
-                    floor = TC_FLOOR_PATCH if step.patch else TC_FLOOR  # tc2: patch replies are short (median 8k)
+                    # tc2: patch replies are short (median 8k); a whole rewrite is never lowered below what its own module
+                    # needs (the module once more plus room for reasoning): such a reply would end cut and be charged in full
+                    floor = (TC_FLOOR_PATCH if step.patch else
+                             max(TC_FLOOR, int(1.1 * len(parent.raw or "") / MODULE_CHARS_PER_TOKEN) + 4000))
                     while (floor < call.max_output_tokens
                            and not (self.fits(call, tuple(held), asks) and self.fits_hard(call, tuple(full)))):
                         call.max_output_tokens = max(floor, call.max_output_tokens - 1000)  # tc: smaller cap, use leftover
