@@ -62,6 +62,8 @@ _GUIDANCE_CHAIN = """## How to build it
   Silver at metalness 1.0 is about a tenth darker than at 0.6.
 - Glass and clear plastic: transparent: true with opacity 0.35-0.6, a visible tint and visible rims, so the object
   stays visible on a white background.
+- Glowing parts the photo shows (neon tubes, lamps, lanterns, screens, crystals, fire) get an emissive color equal to their
+  glow (F.mat(color, {emissive: color})), so they stay bright and saturated in the judge's neutral light.
 - Use smooth, well-tessellated forms for smooth organic shapes (LatheGeometry profiles, scaled spheres, CapsuleGeometry,
   TubeGeometry along CatmullRomCurve3, ExtrudeGeometry with bevels) and crisp primitives for hard surfaces. Lathe and
   Shape points are THREE.Vector2; tube paths use THREE.Vector3.
@@ -118,8 +120,9 @@ Compare them with the target and fix what differs, in this order:
    costs the most, so fix it first by turning the whole object in code.
 2. Proportions: the overall width : height : depth, then the size and position of each part. Correct proportions in
    the parts' own sizes and positions, never by scaling the whole object or a group that holds it.
-3. Signature details: what a viewer would name first about this object (exact text letter by letter, rows of stones,
-   chain links, foot caps, seat colors, zippers, mesh, handles). Count every repeated part.
+3. Signature details: what a viewer would name first about this object (exact text letter by letter, a face's eyes,
+   brows and mouth, hands, hair, rows of stones, chain links, foot caps, seat colors, zippers, mesh, handles). Count every
+   repeated part.
 4. Colors and materials in the bright views: hue, saturation, depth of tone, gloss, transparency.
 5. The grid: every part must stay recognizable and keep its color. Lighten or lower the metalness of any part that
    goes black there, and complete any back or side that is missing, flat or hollow.
@@ -385,7 +388,7 @@ DRAFT_REVIEW_USER = ("TARGET is the reference image. The CANDIDATE has FRONT VIE
                      "strengths, and up to 6 weaknesses with the most important first, in this order of importance: a main "
                      "part of the target that is missing, or a wrong count of repeated parts; a shape left simple where the "
                      "target shows detail, and small visible details that are missing (buttons, ports, windows, handles, "
-                     "trims, text); a wrong overall silhouette, or a part with the wrong shape, curvature or thickness; a wrong style "
+                     "trims, text, and a face's eyes, brows and mouth); a wrong overall silhouette, or a part with the wrong shape, curvature or thickness; a wrong style "
                      "(realistic against cartoon, toy or low-poly, smooth against faceted, or wrong proportions); an "
                      "opening, hollow or content that is missing or closed, and glass that is not transparent; a wrong "
                      "finish (metal, gloss). Be concrete: name the part and what to change. Leave out lighting, shading, small "
