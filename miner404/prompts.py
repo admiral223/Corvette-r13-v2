@@ -71,7 +71,9 @@ _GUIDANCE_CHAIN = """## How to build it
   surfaces.
 - Openings (cups, bowls, pots, tubes) need real wall thickness: a lathe profile that walks up the outside, across the
   rim and back down the inside, or Shape holes for extrusions. A dark patch is not a hole.
-- Thin parts (wires, rods, frames, straps) need a visible thickness of at least about 1% of the object's size.
+- Thin parts (wires, rods, frames, straps, ropes, rigging, cables, chains, antennas, poles, staffs, twigs, legs) need a
+  visible thickness of at least about 1% of the object's size. Build them as thin cylinders or tubes (F.rod, F.tube), never
+  as THREE.Line or LineSegments, which draw one pixel wide.
 - Wheels turn with their axle: on a vehicle shown from the side (axles along Z), tori keep their default orientation
   and cylinders need rotation.x = Math.PI / 2; on a vehicle facing +Z (axles along X), tori need
   rotation.y = Math.PI / 2 and cylinders rotation.z = Math.PI / 2.
@@ -516,15 +518,18 @@ Geometry (all return BufferGeometry with UVs and normals):
   rims, straps); r may be a function t -> radius (0..1 along the tube) for tapering.
 - `F.loft([{y, w, d, r, x, z}, ...], n)` smooth body through stacked rounded-rectangle cross-sections (bodies, bottles,
   shoes, seats, hulls, handles); r = corner radius of each section.
-- `F.blob(sx, sy, sz, amp, seed)` organic ellipsoid with noise bumps (rocks, food, animal parts, foliage clumps).
+- `F.blob(sx, sy, sz, amp, seed, seg)` organic ellipsoid with noise bumps (rocks, food, animal parts, foliage clumps);
+  `seg` = segments around, default 48 (about 1,800 vertices): use 8-16 for small or repeated pieces or a faceted look.
 - `F.deform(geometry, (v, i) => {...})` displace vertices of any well-segmented geometry (bend, taper, twist, dent, wave).
 - `F.noise(x, y, seed)`, `F.fbm(x, y, seed, octaves)`, `F.hash(x, y, seed)` deterministic 0..1 noise for your own code.
 
 Placement:
 - `F.add(parent, geometryOrMesh, material, [x, y, z], [rx, ry, rz], scale)` -> Mesh added to parent.
-- `F.rod(a, b, r, material, r2)` -> cylinder Mesh from point a to point b (legs, spokes, struts, pins); add it yourself.
+- `F.rod(a, b, r, material, r2, rseg)` -> cylinder Mesh from point a to point b (legs, spokes, struts, pins, masts, ropes);
+  `rseg` = segments around, default 16, 6-8 for thin rods and ropes; add it yourself.
 - `F.group(parent, [x, y, z], [rx, ry, rz])` -> Group. `F.repeat(parent, geometry, material, n, (i, dummy) => {...})` one
-  InstancedMesh: set dummy.position/rotation/scale per copy (bolts, buttons, slats, keys, studs, stones).
+  InstancedMesh: set dummy.position/rotation/scale per copy (bolts, buttons, slats, keys, studs, stones,
+  leaves, tiles, planks, shingles, windows).
   `F.ring(parent, geometry, material, n, radius, y, a0)` n copies around the Y axis facing out.
 - `F.seam(parent, [[x, y, z], ...], width, color)` thin dark groove/stitch/panel-gap line along points.
 
