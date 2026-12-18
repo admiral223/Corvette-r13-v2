@@ -24,8 +24,9 @@ _JUDGING_CHAIN = """## How the asset is judged
   right, back left, front-left, from slightly above) on a mid-gray background in the same bright neutral light. It
   checks color and material accuracy, missing details, and a checklist of countable features, so every part must stay
   recognizable and keep its color there too.
-- A missing, flat, hollow or paper-thin back or side loses. Stray floors, walls, backdrops, pedestals or boxes count as
-  artifacts. Near-white thin geometry is checked against a gray background.
+- A missing, flat, hollow or paper-thin back or side loses, unless the photo shows that side open. Floors, walls,
+  backdrops, pedestals or boxes that the photo does not show count as artifacts. Near-white thin geometry is checked
+  against a gray background.
 
 ## Pose
 
@@ -43,7 +44,9 @@ camera angle, because the judge's cameras are fixed.
 
 _GUIDANCE_CHAIN = """## How to build it
 
-- Reconstruct only the main object; ignore background, ground, shadows and reflections.
+- Reconstruct the whole model the photo shows: the main object and everything built with it, such as a base plate,
+  ground tile, terrain, floor or walls (dioramas, cut-away rooms, figures on bases) and the other objects on it. Ignore
+  only the studio background, its soft shadow and reflections.
 - Match the silhouette and proportions first (estimate each part relative to the largest dimension), then
   reproduce counts of repeated features exactly (legs, spokes, ribs, buttons, numerals, windows...).
 - Be thorough: a complete module is usually 6,000 to 8,000 tokens of code. Spend that on what the photo shows: every
@@ -401,7 +404,8 @@ _GRID_ITEM = """5. The grid: every part must stay recognizable and keep its colo
 """
 _GRID_ITEM_DARK = """5. The grid: every part must stay recognizable and keep its color. Keep the depth of each color and the metalness
    the target shows: a part that looks dark in the grid is no reason to lighten it or to make it less metallic.
-   Complete any back or side that is missing, flat or hollow.
+   Complete any back or side that is missing, flat or hollow, unless the photo shows that side open (a cut-away room,
+   an open stall or shelf).
 
 """
 
@@ -432,7 +436,8 @@ FO_NEW = ("- This object is a thin flat piece that the photo shows face-on: buil
 FO_SYSTEM = "You look at one product photo and answer one question about the object in it, in the JSON format asked for."
 FO_USER = ("Is the main object one rigid thin flat piece whose broad face the photo shows, such as a disc, plate, coin, "
            "washer, gear, lid, badge, tile or glass pane? A coiled rope or cable, a mattress, cushion, rug, mat, book, box, "
-           "bowl, tray with raised sides, or vehicle is not. Answer yes or no.")
+           "bowl, tray with raised sides, a plate, tray or base that carries food, figures, buildings or other objects, a diorama or "
+           "terrain tile, or vehicle is not. Answer yes or no.")
 
 
 def fo_schema() -> dict:
