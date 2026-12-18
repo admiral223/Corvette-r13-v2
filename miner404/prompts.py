@@ -99,7 +99,8 @@ _SLANT_ANCHOR = "- Scale only uniformly:"
 _SLANT = ("- A long thin object that itself runs diagonally across the photo (a utensil, tool, rod, tube or handheld device)\n"
           "  keeps the slant the photo shows. Build it along X as above, then turn the whole object about the Z axis by the\n"
           "  angle its long axis makes with the horizontal in the photo, so the end that is higher in the photo is higher in\n"
-          "  the model too, on the same side. Do not slant an object the photo shows level or upright.\n")
+          "  the model too, on the same side. Do not slant an object the photo shows level or upright, nor a vehicle,\n"
+          "  boat, bridge or building that only looks diagonal because the photo is taken from a corner or from above.\n")
 assert GENERATE_CHAIN.count(_SLANT_ANCHOR) == 1
 GENERATE_CHAIN_SLANT = GENERATE_CHAIN.replace(_SLANT_ANCHOR, _SLANT + _SLANT_ANCHOR, 1)
 assert GENERATE_CHAIN_SLANT != GENERATE_CHAIN
