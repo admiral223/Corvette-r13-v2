@@ -733,6 +733,7 @@ class StagePlan:
     merge_rounds: int = 1
     render_cap: int = 0
     tail: tuple[Step, ...] = ()  # patch rounds after the last step, outside the planner (run_tail)
+    draft_review: bool = False  # dr: one review of the chosen draft's renders; its weaknesses go to round 1
 
 
 @dataclass
@@ -1032,13 +1033,21 @@ class Pipeline:
                 rest[i] = replace(rest[i], rewrites=((SOL, "high"),), fallback=None)
         return rest
 
-    def draft_notes_each(self, pool: ThreadPoolExecutor, by: dict[str, Candidate], chosen: list[str], offset: int) -> dict[str, dict]:
+    def draft_review_notes(self, pool: ThreadPoolExecutor, draft: Candidate) -> str:
+        """dr: one review of the draft's front views and grid against the photo; its weaknesses, most important first,
+        as notes for round 1 (empty when the review gives none)."""
+        found = self.draft_notes_each(pool, {draft.name: draft}, [draft.name], 0, prompts.DRAFT_REVIEW_USER).get(draft.name) or {}
+        lines = [f"- {text.strip()[:300]}" for text in found.get("weaknesses", []) if text.strip()]
+        return prompts.DRAFT_REVIEW.format(notes="\n".join(lines)) if lines else ""
+
+    def draft_notes_each(self, pool: ThreadPoolExecutor, by: dict[str, Candidate], chosen: list[str], offset: int,
+                         user: str = prompts.DRAFT_NOTES_USER) -> dict[str, dict]:
         image = lambda b: {"type": "input_image", "image_url": data_url(b), "detail": "high"}
         calls = [Call(CRITIQUE_ID + offset + 1 + k, SOL, prompts.DRAFT_NOTES_SYSTEM,
                       [{"type": "input_text", "text": "TARGET:"}, self.target, *self.closeup,
                        {"type": "input_text", "text": "CANDIDATE FRONT VIEWS:"}, image(by[label].front),
                        {"type": "input_text", "text": "CANDIDATE GRID:"}, image(by[label].sides),
-                       {"type": "input_text", "text": prompts.DRAFT_NOTES_USER}],
+                       {"type": "input_text", "text": user}],
                       "medium", SELECT_MAX_OUTPUT, text=prompts.DRAFT_NOTES_SCHEMA)
                  for k, label in enumerate(chosen)]
         found = {}
@@ -1510,6 +1519,8 @@ class Pipeline:
                 survivors[0] = self.merged_pick(pool, [merged, *drafts], merged, 20 * round_index)
             self.best_so_far = survivors[0].source
             self.face_on(pool, survivors[0])  # fo2: may swap the tilt line for the face-on line before round 1
+            if plan.draft_review:  # dr: round 1 gets the reviewed weaknesses of the chosen draft
+                self.gate_notes = self.draft_review_notes(pool, survivors[0])
             steps = list(routed)
             survivors = self.run_steps(pool, survivors, routed, steps, 0, len(steps))
             survivors = self.run_tail(pool, survivors)  # the plan's tail rounds, before the final select

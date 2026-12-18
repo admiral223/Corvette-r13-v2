@@ -86,3 +86,6 @@ _VPS = list(ACTIVE_PLAN.steps)
 assert _VPS[5].rewrites and not _VPS[5].patch and _VPS[5].rewrites[0][1] == 'max' and _VP not in _VPS[5].nudge
 _VPS[5] = _replace(_VPS[5], nudge=_VPS[5].nudge + _VP)
 ACTIVE_PLAN = _replace(ACTIVE_PLAN, steps=tuple(_VPS))
+
+# dr: one review of the chosen draft's renders before round 1; its weaknesses, most important first, go to round 1's rewrite
+ACTIVE_PLAN = _replace(ACTIVE_PLAN, draft_review=True)
